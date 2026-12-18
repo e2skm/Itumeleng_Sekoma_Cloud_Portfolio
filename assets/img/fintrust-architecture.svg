@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 1160 512" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<title id="t">FinTrust three-tier serverless architecture</title>
+<desc id="d">Operations upload CSV files to S3, which triggers an ingest Lambda that validates records, quarantines invalid rows and queues valid ones in SQS FIFO. A score Lambda writes to RDS PostgreSQL and DynamoDB and triggers an alert Lambda that sends email through SES. API Gateway fronts a query Lambda that reads both data stores. EventBridge triggers a monthly report Lambda that writes to S3.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect y="36" width="1160" height="512" rx="18" fill="#ffffff"/>
+<rect x="20" y="56" width="1120" height="104" rx="14" fill="#eaf5f0" stroke="#b9dccd"/>
+<rect x="20" y="178" width="1120" height="116" rx="14" fill="#f1eefb" stroke="#d4c9f1"/>
+<rect x="20" y="312" width="1120" height="116" rx="14" fill="#fdf3e1" stroke="#efd9ab"/>
+<rect x="20" y="446" width="1120" height="72" rx="14" fill="#edf1f8" stroke="#c7d2e6"/>
+<rect x="40" y="90" width="132" height="56" rx="10" fill="#fff" stroke="#a0386f" stroke-width="1.8"/>
+<rect x="40" y="90" width="6" height="56" rx="3" fill="#a0386f"/>
+<text x="56" y="114" font-size="13" font-weight="700" fill="#0f172a">EventBridge</text>
+<text x="56" y="132" font-size="10.5" fill="#475569">monthly cron</text>
+<rect x="198" y="90" width="132" height="56" rx="10" fill="#fff" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+<rect x="198" y="90" width="6" height="56" rx="3" fill="#475569"/>
+<text x="214" y="114" font-size="13" font-weight="700" fill="#0f172a">Operations team</text>
+<text x="214" y="132" font-size="10.5" fill="#475569">uploads CSV</text>
+<rect x="830" y="90" width="132" height="56" rx="10" fill="#fff" stroke="#a0386f" stroke-width="1.8"/>
+<rect x="830" y="90" width="6" height="56" rx="3" fill="#a0386f"/>
+<text x="846" y="114" font-size="13" font-weight="700" fill="#0f172a">Amazon SES</text>
+<text x="846" y="132" font-size="10.5" fill="#475569">alert email</text>
+<rect x="988" y="90" width="132" height="56" rx="10" fill="#fff" stroke="#a0386f" stroke-width="1.8"/>
+<rect x="988" y="90" width="6" height="56" rx="3" fill="#a0386f"/>
+<text x="1004" y="114" font-size="13" font-weight="700" fill="#0f172a">API Gateway</text>
+<text x="1004" y="132" font-size="10.5" fill="#475569">REST · API key</text>
+<rect x="40" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#c2610f" stroke-width="1.8"/>
+<rect x="40" y="210" width="6" height="58" rx="3" fill="#c2610f"/>
+<text x="56" y="234" font-size="13" font-weight="700" fill="#0f172a">Lambda · report</text>
+<text x="56" y="252" font-size="10.5" fill="#475569">CSV/JSON to S3</text>
+<rect x="356" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#c2610f" stroke-width="1.8"/>
+<rect x="356" y="210" width="6" height="58" rx="3" fill="#c2610f"/>
+<text x="372" y="234" font-size="13" font-weight="700" fill="#0f172a">Lambda · ingest</text>
+<text x="372" y="252" font-size="10.5" fill="#475569">validate + load</text>
+<rect x="514" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#a0386f" stroke-width="1.8"/>
+<rect x="514" y="210" width="6" height="58" rx="3" fill="#a0386f"/>
+<text x="530" y="234" font-size="13" font-weight="700" fill="#0f172a">SQS FIFO</text>
+<text x="530" y="252" font-size="10.5" fill="#475569">per-account order</text>
+<rect x="672" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#c2610f" stroke-width="1.8"/>
+<rect x="672" y="210" width="6" height="58" rx="3" fill="#c2610f"/>
+<text x="688" y="234" font-size="13" font-weight="700" fill="#0f172a">Lambda · score</text>
+<text x="688" y="252" font-size="10.5" fill="#475569">risk rules</text>
+<rect x="830" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#c2610f" stroke-width="1.8"/>
+<rect x="830" y="210" width="6" height="58" rx="3" fill="#c2610f"/>
+<text x="846" y="234" font-size="13" font-weight="700" fill="#0f172a">Lambda · alert</text>
+<text x="846" y="252" font-size="10.5" fill="#475569">high-risk flag</text>
+<rect x="988" y="210" width="132" height="58" rx="10" fill="#fff" stroke="#c2610f" stroke-width="1.8"/>
+<rect x="988" y="210" width="6" height="58" rx="3" fill="#c2610f"/>
+<text x="1004" y="234" font-size="13" font-weight="700" fill="#0f172a">Lambda · query</text>
+<text x="1004" y="252" font-size="10.5" fill="#475569">/transactions, /insights</text>
+<rect x="40" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#177a55" stroke-width="1.8"/>
+<rect x="40" y="346" width="6" height="58" rx="3" fill="#177a55"/>
+<text x="56" y="370" font-size="13" font-weight="700" fill="#0f172a">S3 · reports</text>
+<text x="56" y="388" font-size="10.5" fill="#475569">monthly output</text>
+<rect x="198" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#177a55" stroke-width="1.8"/>
+<rect x="198" y="346" width="6" height="58" rx="3" fill="#177a55"/>
+<text x="214" y="370" font-size="13" font-weight="700" fill="#0f172a">S3 · raw CSV</text>
+<text x="214" y="388" font-size="10.5" fill="#475569">KMS-encrypted</text>
+<rect x="356" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#177a55" stroke-width="1.8"/>
+<rect x="356" y="346" width="6" height="58" rx="3" fill="#177a55"/>
+<text x="372" y="370" font-size="13" font-weight="700" fill="#0f172a">S3 · quarantine</text>
+<text x="372" y="388" font-size="10.5" fill="#475569">failed validation</text>
+<rect x="514" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#a0386f" stroke-width="1.8"/>
+<rect x="514" y="346" width="6" height="58" rx="3" fill="#a0386f"/>
+<text x="530" y="370" font-size="13" font-weight="700" fill="#0f172a">SQS · DLQ</text>
+<text x="530" y="388" font-size="10.5" fill="#475569">failed messages kept</text>
+<rect x="672" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#2b57ad" stroke-width="1.8"/>
+<rect x="672" y="346" width="6" height="58" rx="3" fill="#2b57ad"/>
+<text x="688" y="370" font-size="13" font-weight="700" fill="#0f172a">RDS PostgreSQL</text>
+<text x="688" y="388" font-size="10.5" fill="#475569">private subnet ledger</text>
+<rect x="830" y="346" width="132" height="58" rx="10" fill="#fff" stroke="#2b57ad" stroke-width="1.8"/>
+<rect x="830" y="346" width="6" height="58" rx="3" fill="#2b57ad"/>
+<text x="846" y="370" font-size="13" font-weight="700" fill="#0f172a">DynamoDB</text>
+<text x="846" y="388" font-size="10.5" fill="#475569">risk scores, events</text>
+<rect x="356" y="90" width="448" height="56" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<text x="372" y="108" font-size="11" fill="#334155" font-weight="700">No NAT Gateway: saves cost and enforces least access</text>
+<text x="372" y="123" font-size="11" fill="#334155">Lambda reaches RDS through private subnets and a</text>
+<text x="372" y="138" font-size="11" fill="#334155">security-group rule on port 5432 only</text>
+<path d="M106,146 V208" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M106,268 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M264,146 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M298,346 V318 H390 V270" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M422,268 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M488,239 H512" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M646,239 H670" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M804,239 H828" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M580,268 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" stroke-dasharray="5 4" />
+<path d="M896,210 V148" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M1054,146 V208" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M738,268 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)" />
+<path d="M772,268 V303 H1054 V270" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M896,303 V344" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="738" cy="303" r="3.5" fill="#334155"/>
+<text x="272" y="250" font-size="10.5" fill="#334155">1 · upload</text>
+<text x="302" y="312" font-size="10.5" fill="#334155">2 · S3 event</text>
+<text x="428" y="316" font-size="10.5" fill="#334155">invalid</text>
+<text x="586" y="316" font-size="10.5" fill="#334155">retries fail</text>
+<text x="904" y="298" font-size="10.5" fill="#334155">writes ↓ · API reads ↑</text>
+<rect x="28" y="60" width="244" height="20" rx="6" fill="#eaf5f0"/>
+<text x="36" y="74" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">TIER 1 · ACCESS &amp; TRIGGERS</text>
+<rect x="28" y="182" width="320" height="20" rx="6" fill="#f1eefb"/>
+<text x="36" y="196" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">TIER 2 · APPLICATION (SERVERLESS LAMBDA)</text>
+<rect x="28" y="316" width="221" height="20" rx="6" fill="#fdf3e1"/>
+<text x="36" y="330" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">TIER 3 · DATA &amp; STORAGE</text>
+<rect x="28" y="450" width="183" height="20" rx="6" fill="#edf1f8"/>
+<text x="36" y="464" font-size="11" font-weight="700" letter-spacing="1.4" fill="#475569">CROSS-CUTTING CONTROLS</text>
+<rect x="36" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="124.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">IAM least-privilege role per Lambda</text>
+<rect x="220" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="308.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">KMS-encrypted S3 buckets</text>
+<rect x="404" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="492.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">SSM Parameter Store config</text>
+<rect x="588" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="676.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">CloudWatch metrics + alarms</text>
+<rect x="772" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="860.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">X-Ray tracing</text>
+<rect x="956" y="474" width="176" height="30" rx="15" fill="#fff" stroke="#9fb0cc"/>
+<text x="1044.0" y="493" font-size="10.5" text-anchor="middle" fill="#1e293b">GitHub Actions CI (pytest + moto)</text>
+<text x="20" y="538" font-size="10" fill="#64748b">Design as specified in the FinTrust capstone brief and project plan. Illustrative diagram.</text>
+</svg>
